@@ -120,7 +120,7 @@ function generateBreadcrumbs() {
   const breadcrumbs = [{ path: '/', label: 'Home' }];
 
   let currentPath = '';
-  pathSegments.forEach((segment, index) => {
+  pathSegments.forEach((segment) => {
     currentPath += `/${segment}`;
     // Convert segment to title case and replace hyphens with spaces
     const label = segment
