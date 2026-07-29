@@ -109,6 +109,70 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 }
 
 /**
+ * Generates breadcrumb items from the current page path
+ * @returns {Array} Array of breadcrumb items with path and label
+ */
+function generateBreadcrumbs() {
+  const pathSegments = window.location.pathname
+    .split('/')
+    .filter((segment) => segment && segment !== 'index');
+
+  const breadcrumbs = [{ path: '/', label: 'Home' }];
+
+  let currentPath = '';
+  pathSegments.forEach((segment, index) => {
+    currentPath += `/${segment}`;
+    // Convert segment to title case and replace hyphens with spaces
+    const label = segment
+      .split('-')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+    breadcrumbs.push({ path: currentPath, label });
+  });
+
+  return breadcrumbs;
+}
+
+/**
+ * Decorates the breadcrumb navigation
+ * @param {Element} container The breadcrumb container element
+ */
+function decorateBreadcrumbs(container) {
+  const breadcrumbs = generateBreadcrumbs();
+
+  // Only show breadcrumbs if on a sub-page (more than just home)
+  if (breadcrumbs.length <= 1) return;
+
+  const nav = document.createElement('nav');
+  nav.className = 'breadcrumbs';
+  nav.setAttribute('aria-label', 'Breadcrumb');
+
+  const ol = document.createElement('ol');
+  ol.className = 'breadcrumbs-list';
+
+  breadcrumbs.forEach((crumb, index) => {
+    const li = document.createElement('li');
+    li.className = 'breadcrumbs-item';
+
+    if (index === breadcrumbs.length - 1) {
+      // Current page - not a link
+      li.setAttribute('aria-current', 'page');
+      li.textContent = crumb.label;
+    } else {
+      const link = document.createElement('a');
+      link.href = crumb.path;
+      link.textContent = crumb.label;
+      li.append(link);
+    }
+
+    ol.append(li);
+  });
+
+  nav.append(ol);
+  container.append(nav);
+}
+
+/**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
@@ -168,4 +232,7 @@ export default async function decorate(block) {
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   block.append(navWrapper);
+
+  // Decorate breadcrumbs
+  decorateBreadcrumbs(block);
 }
