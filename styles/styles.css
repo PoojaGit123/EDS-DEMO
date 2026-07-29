@@ -297,7 +297,7 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 50px 0;
 }
 
 main > .section > div {
@@ -306,9 +306,9 @@ main > .section > div {
   padding: 0 24px;
 }
 
-main > .section:first-of-type {
+/* main > .section:first-of-type {
   margin-top: 0;
-}
+} */
 
 @media (width >= 900px) {
   main > .section > div {
@@ -319,6 +319,12 @@ main > .section:first-of-type {
 /* section metadata */
 main .section.light,
 main .section.highlight {
+  background-color: var(--light-color);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.grey-background {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;

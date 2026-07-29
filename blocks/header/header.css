@@ -270,3 +270,53 @@ header nav .nav-sections ul > li > ul > li {
 header nav .nav-tools {
   grid-area: tools;
 }
+
+/* breadcrumbs */
+header .breadcrumbs {
+  background-color: var(--background-color);
+  width: 100%;
+  border-top: 1px solid var(--light-color);
+  font-size: var(--body-font-size-xs);
+}
+
+header .breadcrumbs-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 1248px;
+  padding: 12px 24px;
+}
+
+header .breadcrumbs-item {
+  display: flex;
+  align-items: center;
+}
+
+header .breadcrumbs-item:not(:last-child)::after {
+  content: '/';
+  margin-left: 8px;
+  color: var(--text-color);
+}
+
+header .breadcrumbs-item a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+header .breadcrumbs-item a:hover {
+  text-decoration: underline;
+}
+
+header .breadcrumbs-item:last-child {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+@media (width >= 900px) {
+  header .breadcrumbs-list {
+    max-width: 1264px;
+    padding: 12px 32px;
+  }
+}
