@@ -17,11 +17,8 @@ export default function decorate(block) {
     block.classList.add('dark-variant');
   }
 
-  // Clear block and rebuild
   block.innerHTML = '';
-
-
-    if (titleEl) {
+  if (titleEl) {
     const titleWrapper = document.createElement('div');
     titleWrapper.classList.add('banner-title');
     titleWrapper.append(titleEl);
@@ -33,6 +30,4 @@ export default function decorate(block) {
     imageWrapper.append(picture);
     block.append(imageWrapper);
   }
-
-
 }

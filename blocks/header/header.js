@@ -150,11 +150,12 @@ function decorateBreadcrumbs(container) {
   const ol = document.createElement('ol');
   ol.className = 'breadcrumbs-list';
 
-  breadcrumbs.forEach((crumb, index) => {
+  const lastCrumb = breadcrumbs[breadcrumbs.length - 1];
+  breadcrumbs.forEach((crumb) => {
     const li = document.createElement('li');
     li.className = 'breadcrumbs-item';
 
-    if (index === breadcrumbs.length - 1) {
+    if (crumb === lastCrumb) {
       // Current page - not a link
       li.setAttribute('aria-current', 'page');
       li.textContent = crumb.label;
