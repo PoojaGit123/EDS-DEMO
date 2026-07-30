@@ -43,7 +43,7 @@ export default async function decorate(block) {
   // Extract JSON link from authored content
   const link = block.querySelector('a');
   if (!link) return;
-  const href = link.href;
+  const { href } = link;
   block.textContent = '';
 
   // Fetch employees
