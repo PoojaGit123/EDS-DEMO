@@ -41,10 +41,10 @@ header nav[aria-expanded='true'] {
     gap: 0 32px;
     max-width: 1264px;
     padding: 0 32px;
-    border: 1px solid #ffffff; 
-    backdrop-filter: blur(6px); 
-    box-shadow: -1px 5px 10.8px 0px #0000001a; 
-    background: #ffffffbf; 
+    border: 1px solid #fff;
+    backdrop-filter: blur(6px);
+    box-shadow: -1px 5px 10.8px 0 #0000001a;
+    background: #fffc; 
     padding-block: 10px;
   }
 
