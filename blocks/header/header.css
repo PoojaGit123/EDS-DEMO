@@ -35,12 +35,17 @@ header nav[aria-expanded='true'] {
     position: relative;
   }
 
-  header nav {
+  header .nav-wrapper nav {
     display: flex;
     justify-content: space-between;
     gap: 0 32px;
     max-width: 1264px;
     padding: 0 32px;
+    border: 1px solid #ffffff; 
+    backdrop-filter: blur(6px); 
+    box-shadow: -1px 5px 10.8px 0px #0000001a; 
+    background: #ffffffbf; 
+    padding-block: 10px;
   }
 
   header nav[aria-expanded='true'] {
@@ -148,9 +153,15 @@ header .nav-brand {
   line-height: 1;
 }
 
+header .nav-brand .default-content-wrapper{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 header nav .nav-brand img {
-  width: 128px;
-  height: auto;
+  width: 28px;
+  height: 26px;
 }
 
 /* sections */

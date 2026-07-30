@@ -9,6 +9,8 @@
   padding: 2rem 1rem;
   border: 1px solid var(--dark-color);
   color: var(--dark-color);
+  background-color: cyan;
+  margin:40px 20px
 }
 
 .banner .banner-image picture,
