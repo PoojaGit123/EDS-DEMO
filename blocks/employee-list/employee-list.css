@@ -106,8 +106,7 @@
 
   .employee-list .employee-list-table td {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-flow: row wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: 4px;
@@ -129,13 +128,12 @@
     letter-spacing: 0.04em;
     flex: 0 0 42%;
     padding-top: 2px;
-    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   .employee-list .employee-list-table td > * {
     flex: 1 1 52%;
     text-align: right;
-    word-break: break-word;
     overflow-wrap: anywhere;
   }
 }
