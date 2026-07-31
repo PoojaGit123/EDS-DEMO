@@ -297,7 +297,16 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 50px 0;
+  margin: 32px 16px;
+  padding: 32px 0;
+  background-color: var(--background-color);
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+}
+
+main > .section:nth-child(even) {
+  background-color: #f5f7ff;
 }
 
 main > .section > div {
@@ -306,11 +315,18 @@ main > .section > div {
   padding: 0 24px;
 }
 
-/* main > .section:first-of-type {
-  margin-top: 0;
-} */
+@media (width >= 600px) {
+  main > .section {
+    margin: 32px 24px;
+  }
+}
 
 @media (width >= 900px) {
+  main > .section {
+    margin: 40px 32px;
+    padding: 40px 0;
+  }
+
   main > .section > div {
     padding: 0 32px;
   }
@@ -320,12 +336,30 @@ main > .section > div {
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
-  margin: 0;
+  border-color: #e0e0e0;
+  margin: 32px 16px;
   padding: 40px 0;
 }
 
 main .section.grey-background {
   background-color: var(--light-color);
-  margin: 0;
+  border-color: #e0e0e0;
+  margin: 32px 16px;
   padding: 40px 0;
+}
+
+@media (width >= 600px) {
+  main .section.light,
+  main .section.highlight,
+  main .section.grey-background {
+    margin: 32px 24px;
+  }
+}
+
+@media (width >= 900px) {
+  main .section.light,
+  main .section.highlight,
+  main .section.grey-background {
+    margin: 40px 32px;
+  }
 }

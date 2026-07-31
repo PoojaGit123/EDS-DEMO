@@ -93,6 +93,7 @@
   .employee-list .employee-list-table td {
     display: block;
     width: 100%;
+    box-sizing: border-box;
   }
 
   .employee-list .employee-list-table tr {
@@ -100,15 +101,23 @@
     border-radius: 8px;
     box-shadow: 0 1px 4px rgb(0 0 0 / 10%);
     overflow: hidden;
+    background-color: var(--background-color);
   }
 
   .employee-list .employee-list-table td {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 4px;
     padding: 10px 16px;
     border-bottom: 1px solid var(--light-color);
     font-size: var(--body-font-size-s);
+  }
+
+  .employee-list .employee-list-table td:last-child {
+    border-bottom: none;
   }
 
   .employee-list .employee-list-table td::before {
@@ -118,6 +127,15 @@
     text-transform: uppercase;
     font-size: var(--body-font-size-xs);
     letter-spacing: 0.04em;
-    flex: 0 0 45%;
+    flex: 0 0 42%;
+    padding-top: 2px;
+    word-break: break-word;
+  }
+
+  .employee-list .employee-list-table td > * {
+    flex: 1 1 52%;
+    text-align: right;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 }
