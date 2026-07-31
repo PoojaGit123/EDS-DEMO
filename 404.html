@@ -41,14 +41,93 @@
       min-height: calc(100vh - var(--nav-height));
       display: flex;
       align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4ff 0%, #fafafa 100%);
     }
 
-    main.error .error-number {
+    main.error .section {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 560px;
       width: 100%;
     }
 
-    main.error .error-number text {
-      font-family: monospace;
+    main.error .error-code {
+      font-size: clamp(6rem, 20vw, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      margin: 0 0 0.25rem;
+      background: linear-gradient(135deg, #1473e6, #0d66d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.04em;
+    }
+
+    main.error .error-divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #1473e6, #6eb0ff);
+      border: none;
+      border-radius: 2px;
+      margin: 0 auto 1.5rem;
+    }
+
+    main.error .error-message {
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 700;
+      color: #2c2c2c;
+      margin: 0 0 0.75rem;
+    }
+
+    main.error .error-description {
+      font-size: 1rem;
+      color: #666;
+      margin: 0 0 2rem;
+      line-height: 1.6;
+    }
+
+    main.error .button-container {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+
+    main.error .button-container a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    main.error .button-container a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgb(20 115 230 / 30%);
+    }
+
+    main.error .error-button-home {
+      background: #1473e6;
+      color: #fff !important;
+      border: 2px solid #1473e6;
+    }
+
+    main.error .error-button-back {
+      background: #fff;
+      color: #1473e6 !important;
+      border: 2px solid #1473e6;
+    }
+
+    main.error .error-illustration {
+      width: min(220px, 60%);
+      margin: 0 auto 1.5rem;
+      opacity: 0.85;
     }
   </style>
   <link rel="stylesheet" href="/styles/lazy-styles.css">
@@ -58,12 +137,18 @@
   <header></header>
   <main class="error">
     <div class="section">
-      <svg viewBox="1 0 38 18" class="error-number">
-        <text x="0" y="17">404</text>
+      <svg class="error-illustration" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="100" cy="70" r="50" fill="#e8f0fe" />
+        <text x="100" y="82" text-anchor="middle" font-size="36" font-weight="900" fill="#1473e6" font-family="sans-serif">?</text>
+        <rect x="30" y="130" width="140" height="8" rx="4" fill="#d0dff8" />
+        <rect x="55" y="145" width="90" height="6" rx="3" fill="#e4ecfc" />
       </svg>
+      <p class="error-code">404</p>
+      <hr class="error-divider">
       <h2 class="error-message">Page Not Found</h2>
+      <p class="error-description">The page you're looking for doesn't exist or may have been moved.</p>
       <p class="button-container">
-        <a href="/" class="button secondary error-button-home">Go home</a>
+        <a href="/" class="button secondary error-button-home">&#8962; Go home</a>
       </p>
     </div>
   </main>

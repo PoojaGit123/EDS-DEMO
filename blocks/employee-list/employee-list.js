@@ -27,7 +27,9 @@ function renderRows(employees, headers) {
     headers.forEach((key) => {
       const td = document.createElement('td');
       td.setAttribute('data-label', key);
-      td.textContent = emp[key] ?? '';
+      const span = document.createElement('span');
+      span.textContent = emp[key] ?? '';
+      td.append(span);
       tr.append(td);
     });
     fragment.append(tr);
