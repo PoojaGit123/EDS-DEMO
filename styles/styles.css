@@ -305,7 +305,22 @@ main > .section {
   box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
 }
 
-main > .section:nth-child(even) {
+/* Hero sections: remove card decoration so the full-bleed image shows through */
+main > .section:has(.hero-wrapper) {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+main > .section:has(.hero-wrapper) .hero h2,
+main > .section:has(.hero-wrapper) .hero p {
+  color: var(--background-color);
+}
+
+main > .section:nth-child(even):not(:has(.hero-wrapper)) {
   background-color: #f5f7ff;
 }
 
